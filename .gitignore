@@ -1,1 +1,14 @@
 output/\nwandb/\n*.pt\n*.safetensors
+models/CodeLlama*/
+models/
+output/
+wandb/
+*.egg-info/
+__pycache__/
+*.pyc
+*.log
+*.wandb
+*.safetensors
+*.pt
+*.bin
+*.jar
