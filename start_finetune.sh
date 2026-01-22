@@ -1,0 +1,21 @@
+PYTHONPATH=dbgpt_hub_gql python dbgpt_hub_gql/train/sft_train.py \
+  --model_name_or_path ./models/CodeLlama-7b-instruct-hf \
+  --do_train \
+  --dataset tugraph_db_example_train \
+  --dataset_dir ./dbgpt_hub_gql/data \
+  --max_source_length 1024 \
+  --max_target_length 512 \
+  --finetuning_type lora \
+  --lora_target q_proj,v_proj \
+  --template llama2 \
+  --lora_rank 64 \
+  --lora_alpha 32 \
+  --output_dir ./dbgpt_hub_gql/output/adapter/tugraph-lora \
+  --per_device_train_batch_size 1 \
+  --gradient_accumulation_steps 16 \
+  --lr_scheduler_type cosine_with_restarts \
+  --logging_steps 50 \
+  --save_steps 200 \
+  --learning_rate 2e-4 \
+  --num_train_epochs 3 \
+  --fp16

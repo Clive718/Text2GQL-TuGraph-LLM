@@ -1,0 +1,16 @@
+{
+  "tugraph_db_example": {
+    "file_name": "train.json",
+    "columns": {
+      "prompt": "instruction",
+      "query": "output"
+    }
+  },
+  "tugraph_db_example_train": {
+    "file_name": "train.json",
+    "columns": {
+      "prompt": "instruction", 
+      "query": "output"
+    }
+  }
+}

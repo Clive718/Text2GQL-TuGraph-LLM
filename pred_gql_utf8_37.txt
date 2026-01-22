@@ -1,0 +1,37 @@
+MATCH (p)-[e]->(q) WHERE p.id="2654" RETURN p,e,q
+
+MATCH (n)-[e:directed]-(m) RETURN n,e,m
+
+MATCH (a)-[e:is_friend]-(m) RETURN a,m
+
+MATCH (n)-[e:person_person]-(m) RETURN n,e,m
+
+MATCH (m:movie{title:'Avatar'})-[r:rate{stars:3}]-(u:user) RETURN u,r,m
+
+MATCH (a:person{name:"魏成",introduce:"数学天才，和申玉菲只是形式上的婚姻，申玉菲想通过他的数学能力，解决三体问题"})-[r:person_plan]-(m:plan) RETURN a,m
+
+MATCH p = (n:person{id:2654})-[*0..]-(m) RETURN p
+
+MATCH p=(michael{name:"银河纪元"})-[]->() RETURN p SKIP 10
+
+MATCH (n:person)-[e:person_plan]->(m:plan) RETURN n,e,m
+
+MATCH (p:person)-[e:acted_in]->(m:movie{title:"Forrest Gump"}) RETURN p.name,m.title,e.role
+
+MATCH (a)-[e:is_friend]->(m) RETURN a,m
+
+MATCH (a)-[e:acted_in]->(m) WHERE m.title="Forrest Gump" RETURN a,m
+
+RETURN 11.5 AS float
+
+MATCH (u:user{login:'Michael'})-[e:is_friend]-(v:user)<-[r:rate]-(m:movie) WHERE r.stars>3 RETURN u,v,m,r
+
+MATCH (a:person)-[e:directed]->(m:movie) WHERE m.title="12 Angry Men" RETURN a
+
+MATCH (n)-[directed]-(m) RETURN n, directed, m SKIP 1
+
+MATCH p=(michael{id:"579"})-[]->() RETURN p
+
+MATCH (n:organization) RETURN n.name,n.introduce ORDER BY n.name
+
+MATCH (n:organization)-[r:organization_organization]-(m:organization) RETURN n.name,r.relation,m.name,r.relation,m.name
